@@ -1,0 +1,27 @@
+
+# Visual Studio
+.vs/
+**/.vs/
+*.suo
+*.user
+*.userosscache
+
+# Pliki kompilacji
+**/bin/
+**/obj/
+
+# Bazy danych SQLite
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite
+**/*.sqlite3
+
+# Lokalne ustawienia i dane
+**/appsettings.Development.json
+**/Properties/PublishProfiles/
+**/secrets.json
+
+# Pliki systemowe
+Thumbs.db
+.DS_Store

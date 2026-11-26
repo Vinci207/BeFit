@@ -1,0 +1,46 @@
+﻿@model BeFit.Models.SesjaTreningowa
+
+@{
+    ViewData["Title"] = "Edytuj trening";
+}
+
+<h1>Edytuj trening</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DataRozpoczecia"></label>
+                <input asp-for="DataRozpoczecia"
+                       class="form-control"
+                       type="datetime-local" />
+                <span asp-validation-for="DataRozpoczecia"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DataZakonczenia"></label>
+                <input asp-for="DataZakonczenia"
+                       class="form-control"
+                       type="datetime-local" />
+                <span asp-validation-for="DataZakonczenia"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a asp-action="Index" class="btn btn-secondary">Powrót</a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

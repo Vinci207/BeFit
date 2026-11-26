@@ -1,0 +1,35 @@
+﻿@model BeFit.Models.SesjaTreningowa
+
+@{
+    ViewData["Title"] = "Szczegóły treningu";
+}
+
+<h1>Szczegóły treningu</h1>
+
+<div>
+    <h4>Informacje o sesji</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-4">Data rozpoczęcia</dt>
+        <dd class="col-sm-8">
+            @Model.DataRozpoczecia.ToString("dd.MM.yyyy HH:mm")
+        </dd>
+
+        <dt class="col-sm-4">Data zakończenia</dt>
+        <dd class="col-sm-8">
+            @Model.DataZakonczenia.ToString("dd.MM.yyyy HH:mm")
+        </dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edytuj</a>
+
+<a asp-controller="WykonaneCwiczenia"
+   asp-action="Index"
+   asp-route-sesjaId="@Model.Id"
+   class="btn btn-success">
+    Wykonane ćwiczenia
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">Powrót</a>

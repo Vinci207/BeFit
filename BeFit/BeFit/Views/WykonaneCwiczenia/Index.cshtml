@@ -1,0 +1,81 @@
+﻿@model IEnumerable<BeFit.Models.WykonaneCwiczenie>
+
+@{
+    ViewData["Title"] = "Wykonane ćwiczenia";
+}
+
+<h1>Wykonane ćwiczenia</h1>
+
+@if (ViewBag.DataSesji != null)
+{
+    <p>
+        Trening z dnia:
+        <strong>
+            @(((DateTime)ViewBag.DataSesji).ToString("dd.MM.yyyy HH:mm"))
+        </strong>
+    </p>
+}
+
+<p>
+    <a asp-controller="WykonaneCwiczenia"
+       asp-action="Create"
+       asp-route-sesjaId="@ViewBag.SesjaId"
+       class="btn btn-primary">
+        Dodaj ćwiczenie
+    </a>
+
+    <a asp-controller="SesjeTreningowe"
+       asp-action="Details"
+       asp-route-id="@ViewBag.SesjaId"
+       class="btn btn-secondary">
+        Powrót do treningu
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ćwiczenie</th>
+            <th>Obciążenie (kg)</th>
+            <th>Serie</th>
+            <th>Powtórzenia</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5">
+                    Nie dodano jeszcze ćwiczeń do tego treningu.
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TypCwiczenia?.Nazwa</td>
+                    <td>@item.Obciazenie</td>
+                    <td>@item.LiczbaSerii</td>
+                    <td>@item.LiczbaPowtorzen</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-sm btn-primary">
+                            Edytuj
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-sm btn-danger">
+                            Usuń
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

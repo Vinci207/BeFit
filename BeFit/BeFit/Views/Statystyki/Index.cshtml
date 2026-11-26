@@ -1,0 +1,78 @@
+﻿@model BeFit.Models.StatystykiCwiczenViewModel
+
+@{
+    ViewData["Title"] = "Statystyki treningowe";
+}
+
+<h1>Statystyki treningowe</h1>
+
+<p>
+    Okres od
+    <strong>@Model.DataOd.ToString("dd.MM.yyyy")</strong>
+    do
+    <strong>@Model.DataDo.ToString("dd.MM.yyyy")</strong>
+</p>
+
+<hr />
+
+<h4>Podsumowanie</h4>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Liczba wykonań ćwiczeń</h5>
+                <h2>@Model.LiczbaWykonan</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Łączna liczba powtórzeń</h5>
+                <h2>@Model.SumaPowtorzen</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Statystyki według rodzaju ćwiczenia</h4>
+
+@if (!Model.Wyniki.Any())
+{
+    <p>Brak danych treningowych z wybranego okresu.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Ćwiczenie</th>
+                <th>Liczba wykonań</th>
+                <th>Suma powtórzeń</th>
+                <th>Średnie obciążenie (kg)</th>
+                <th>Maksymalne obciążenie (kg)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Wyniki)
+            {
+                <tr>
+                    <td>@item.NazwaCwiczenia</td>
+                    <td>@item.LiczbaWykonan</td>
+                    <td>@item.SumaPowtorzen</td>
+                    <td>@item.SrednieObciazenie.ToString("0.00")</td>
+                    <td>@item.MaksymalneObciazenie.ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="SesjeTreningowe"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Powrót do treningów
+</a>

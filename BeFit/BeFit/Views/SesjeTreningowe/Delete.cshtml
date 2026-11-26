@@ -1,0 +1,30 @@
+﻿@model BeFit.Models.SesjaTreningowa
+
+@{
+    ViewData["Title"] = "Usuń trening";
+}
+
+<h1>Usuń trening</h1>
+
+<h3>Czy na pewno chcesz usunąć ten trening?</h3>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-4">Data rozpoczęcia</dt>
+    <dd class="col-sm-8">
+        @Model.DataRozpoczecia.ToString("dd.MM.yyyy HH:mm")
+    </dd>
+
+    <dt class="col-sm-4">Data zakończenia</dt>
+    <dd class="col-sm-8">
+        @Model.DataZakonczenia.ToString("dd.MM.yyyy HH:mm")
+    </dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Usuń trening</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>
