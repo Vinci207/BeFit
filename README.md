@@ -32,7 +32,10 @@ Aplikacja była tworzona i testowana w Visual Studio.
 
 Podczas pracy nad projektem sprawdzałem między innymi logowanie, rejestrację, działanie administratora, zapisywanie treningów oraz poprawność wyświetlanych statystyk.
 
-Aby wejść na konto admina, trzeba zarejestrować nowe konto z emailem: befit.test@example.com, hasło dowolne
+Aby wejść na konto admina, trzeba zarejestrować nowe konto z emailem: befit.test@example.com, hasło dowolne.
+
+Jeśli pojawią się błędy przy pierwszym uruchomieniu, najprawdopodobniej należy zaktualizować Menadżer pakietów NuGet:
+W Visual Studio wejść w Narzędzia -> Menadżer pakietów NuGet -> Konsola menadżera pakietów i w terminalu wpisać "Update-Database"
 
 ## Autor
 
