@@ -65,7 +65,7 @@ befit.test@example.com
 
 Hasło można ustawić samodzielnie podczas rejestracji.
 
-Ważne: jeżeli konto zostało utworzone po uruchomieniu aplikacji, należy ją zatrzymać i uruchomić ponownie. Podczas startu aplikacja sprawdza wskazany adres e-mail i przypisuje mu rolę administratora. Następnie należy zalogować się ponownie.
+Ważne: jeżeli konto zostało utworzone po uruchomieniu aplikacji, należy ją zatrzymać i uruchomić ponownie. Podczas startu aplikacja sprawdza wskazany adres e-mail i przypisuje mu rolę administratora. Następnie należy wylogować sie i zalogować się ponownie.
 
 Administrator może dodawać, edytować i usuwać typy ćwiczeń.
 
