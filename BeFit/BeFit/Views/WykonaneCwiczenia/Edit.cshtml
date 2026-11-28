@@ -1,4 +1,5 @@
-﻿@model BeFit.Models.WykonaneCwiczenie
+
+@model BeFit.Models.WykonaneCwiczenie
 
 @{
     ViewData["Title"] = "Edytuj ćwiczenie";
@@ -36,7 +37,17 @@
 
             <div class="form-group mb-3">
                 <label asp-for="Obciazenie" class="control-label"></label>
-                <input asp-for="Obciazenie" class="form-control" type="number" min="0" max="1000" step="0.01" />
+                <input asp-for="Obciazenie"
+                       class="form-control"
+                       type="number"
+                       min="0"
+                       max="1000"
+                       step="0.01" />
+
+                <small class="form-text text-muted">
+                    Jeśli ćwiczenie nie wymaga dodatkowego obciążenia, np. bieganie, wpisz 0.
+                </small>
+
                 <span asp-validation-for="Obciazenie" class="text-danger"></span>
             </div>
 
@@ -53,7 +64,9 @@
             </div>
 
             <div class="form-group">
-                <input type="submit" value="Zapisz zmiany" class="btn btn-primary" />
+                <input type="submit"
+                       value="Zapisz zmiany"
+                       class="btn btn-primary" />
 
                 <a asp-action="Index"
                    asp-route-sesjaId="@Model.SesjaTreningowaId"
