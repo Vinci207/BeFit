@@ -19,7 +19,7 @@ namespace BeFit.Models
         public SesjaTreningowa? SesjaTreningowa { get; set; }
 
         [Range(0, 1000, ErrorMessage = "Obciążenie musi wynosić od 0 do 1000 kg.")]
-        [Display(Name = "Obciążenie (kg)")]
+        [Display(Name = "Obciążenie (kg, jeśli dotyczy)")]
         public decimal Obciazenie { get; set; }
 
         [Range(1, 50, ErrorMessage = "Liczba serii musi wynosić od 1 do 50.")]
