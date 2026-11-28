@@ -32,6 +32,8 @@ Aplikacja była tworzona i testowana w Visual Studio.
 
 Podczas pracy nad projektem sprawdzałem między innymi logowanie, rejestrację, działanie administratora, zapisywanie treningów oraz poprawność wyświetlanych statystyk.
 
+Aby wejść na konto admina, trzeba zarejestrować nowe konto z emailem: befit.test@example.com, hasło dowolne
+
 ## Autor
 
 Karol Kosakowski
