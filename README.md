@@ -41,7 +41,7 @@ SQLite
 
 HTML, CSS i Bootstrap
 
-Jak uruchomić projekt?
+# Jak uruchomić projekt?
 
 Pobrać lub sklonować repozytorium z GitHuba.
 
